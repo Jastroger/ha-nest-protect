@@ -22,5 +22,6 @@ jobs:
         with:
           enable-cache: false
           python-version: '3.14'
+      - run: uv lock --check
       - run: uv sync --frozen --group test
       - run: uv run --frozen --group test python -m pytest -q tests
