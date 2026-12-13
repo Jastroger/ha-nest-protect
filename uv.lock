@@ -1039,15 +1039,17 @@ source = { virtual = "." }
 
 [package.dev-dependencies]
 dev = [
-    { name = "homeassistant" },
+    { name = "googleapis-common-protos" },
     { name = "prek" },
+    { name = "protobuf" },
+    { name = "pytest-homeassistant-custom-component" },
+    { name = "pytest-socket" },
+    { name = "pytest-timeout" },
     { name = "ruff" },
 ]
 test = [
     { name = "googleapis-common-protos" },
     { name = "protobuf" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
     { name = "pytest-homeassistant-custom-component" },
     { name = "pytest-socket" },
     { name = "pytest-timeout" },
@@ -1057,15 +1059,17 @@ test = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "homeassistant", specifier = ">=2026.10.2" },
+    { name = "googleapis-common-protos", specifier = ">=1.76.0" },
     { name = "prek", specifier = ">=0.5.7" },
+    { name = "protobuf", specifier = ">=7.36.2" },
+    { name = "pytest-homeassistant-custom-component", specifier = ">=0.13.373" },
+    { name = "pytest-socket", specifier = ">=0.8.1" },
+    { name = "pytest-timeout", specifier = ">=2.3" },
     { name = "ruff", specifier = ">=0.17.2" },
 ]
 test = [
     { name = "googleapis-common-protos", specifier = ">=1.76.0" },
     { name = "protobuf", specifier = ">=7.36.2" },
-    { name = "pytest", specifier = ">=8.0" },
-    { name = "pytest-asyncio", specifier = ">=0.23.8" },
     { name = "pytest-homeassistant-custom-component", specifier = ">=0.13.373" },
     { name = "pytest-socket", specifier = ">=0.8.1" },
     { name = "pytest-timeout", specifier = ">=2.3" },
