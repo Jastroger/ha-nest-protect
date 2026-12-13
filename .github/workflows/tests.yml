@@ -1,0 +1,26 @@
+name: Integration tests
+on:
+  push:
+    branches: [main]
+    tags: ['[0-9]*', 'v[0-9]*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release tag against the Home Assistant manifest
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(jq -er .version custom_components/nest_protect/manifest.json)
+          test "${GITHUB_REF_NAME#v}" = "$version"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+          python-version: '3.14'
+      - run: uv sync --frozen --group test
+      - run: uv run --frozen --group test python -m pytest -q tests
